@@ -106,6 +106,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [utrError, setUtrError] = useState('');
   const [screenshotFile, setScreenshotFile] = useState<string>('');
   const [screenshotPreview, setScreenshotPreview] = useState<string>('');
+  const [screenshotError, setScreenshotError] = useState('');
   const [sessionSeconds, setSessionSeconds] = useState(600); // 10 min prepaid QR timer
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -208,6 +209,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     const file = e.target.files?.[0];
     if (!file) return;
     setScreenshotFile(file.name);
+    setScreenshotError('');
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
@@ -246,6 +248,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   };
 
   const handleConfirmOrder = () => {
+    if (paymentMethod === 'UPI_QR' && !screenshotFile) {
+      setScreenshotError(
+        'Please upload your payment screenshot before proceeding.'
+      );
+      return;
+    }
+    setScreenshotError('');
     if (
       paymentMethod === 'UPI_QR' &&
       utrNumber.trim().length > 0 &&
@@ -306,6 +315,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       setUtrNumber('');
       setScreenshotFile('');
       setScreenshotPreview('');
+      setScreenshotError('');
       setConfirmedOrder(null);
       setQuantity(1);
     }
@@ -1080,7 +1090,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                         <div>
                           <label className="block text-xs font-bold text-espresso mb-1.5">
-                            Attach Payment Screenshot (Optional)
+                            Upload Payment Screenshot{' '}
+                            <span className="text-red-600">* (Required)</span>
                           </label>
                           <input
                             ref={fileInputRef}
@@ -1092,13 +1103,31 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-espresso/20 hover:border-papaya bg-linen/40 text-xs font-semibold text-espresso flex items-center justify-center gap-2 transition-colors"
+                            className={`w-full px-4 py-3 rounded-xl border-2 border-dashed text-xs font-semibold flex items-center justify-center gap-2 transition-colors ${
+                              screenshotError
+                                ? 'border-red-500 bg-red-50 text-red-700'
+                                : screenshotFile
+                                ? 'border-sage bg-sage-light/60 text-sage'
+                                : 'border-espresso/25 hover:border-papaya bg-linen/40 text-espresso'
+                            }`}
                           >
-                            <Upload className="w-4 h-4 text-papaya" />
-                            {screenshotFile
-                              ? `Attached: ${screenshotFile}`
-                              : 'Upload PhonePe / GPay Payment Screenshot'}
+                            {screenshotFile ? (
+                              <Check className="w-4 h-4 text-sage shrink-0" />
+                            ) : (
+                              <Upload className="w-4 h-4 text-papaya shrink-0" />
+                            )}
+                            <span className="truncate">
+                              {screenshotFile
+                                ? `Uploaded: ${screenshotFile}`
+                                : 'Tap to Upload PhonePe / GPay / Paytm Screenshot'}
+                            </span>
                           </button>
+                          {screenshotError && (
+                            <p className="text-[11px] font-semibold text-red-600 mt-1.5 flex items-center gap-1">
+                              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                              {screenshotError}
+                            </p>
+                          )}
                           {screenshotPreview && (
                             <div className="mt-2 p-2 rounded-xl bg-linen flex items-center gap-3">
                               <img
