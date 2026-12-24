@@ -138,7 +138,7 @@ export const SITE_CONFIG = {
   admin: {
     passwordHash:
       (import.meta.env.VITE_ADMIN_PASS_HASH as string | undefined) ||
-      'f4ff93e2764ddf5eb29c56a85bfd9b2d9074545ea8c37ff7706a80f1c71f0736',
+      '126176a90ba3a81aeb2783844bdbd6ce9bf391224502db84d8e5736a6b7ac75f',
   },
 
   // Customer Rating Snapshot
