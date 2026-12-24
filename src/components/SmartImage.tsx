@@ -65,10 +65,10 @@ export const SmartImage: React.FC<SmartImageProps> = ({
         <div
           className={`absolute inset-0 flex flex-col items-center justify-center p-5 text-center select-none ${
             variant === 'editorial'
-              ? 'bg-gradient-to-br from-[#2B1D16] via-[#3A241B] to-[#1D130E] text-ivory'
+              ? 'bg-gradient-to-br from-[#0F241D] via-[#1B3A2F] to-[#0B1814] text-ivory'
               : variant === 'review'
-              ? 'bg-gradient-to-br from-[#FBF8F3] via-[#F2E9DD] to-[#EAD8CA] text-espresso'
-              : 'bg-gradient-to-br from-[#F6EFE6] via-[#EFE0D2] to-[#E5C8B8] text-espresso'
+              ? 'bg-gradient-to-br from-[#F8FAF9] via-[#EFF4F1] to-[#E2EBE6] text-espresso'
+              : 'bg-gradient-to-br from-[#F4F8F6] via-[#E8F1EC] to-[#D6EBE4] text-espresso'
           }`}
         >
           {/* Decorative soft organic rings */}

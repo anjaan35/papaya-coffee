@@ -203,71 +203,76 @@ export const HeroProduct: React.FC<HeroProductProps> = ({
               </span>
             </div>
 
-            {/* Pack Selector */}
+            {/* Pack Selector — Single Line (3 Columns on Mobile & Desktop) */}
             <div className="mt-6">
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <label className="text-xs font-bold uppercase tracking-[0.16em] text-espresso">
                   Choose Your Plan
                 </label>
-                <span className="text-xs text-papaya font-semibold">
-                  Only Online Billing • Free Shipping
+                <span className="text-[11px] text-papaya font-semibold">
+                  30 Days • 7 Days Results Guarantee*
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {PACK_OPTIONS.map((pack) => {
                   const isActive = selectedPack.id === pack.id;
+                  const sizeLabel =
+                    pack.id === 'plan-30'
+                      ? '5–6 Inch'
+                      : pack.id === 'plan-20'
+                      ? '3–4 Inch'
+                      : '2–3 Inch';
                   return (
                     <button
                       key={pack.id}
                       type="button"
                       onClick={() => onSelectPack(pack)}
-                      className={`w-full text-left p-4 rounded-2xl border-2 transition-all relative flex items-center justify-between gap-4 ${
+                      className={`w-full text-center p-2.5 sm:p-4 rounded-2xl border-2 transition-all relative flex flex-col items-center justify-between gap-1.5 ${
                         isActive
-                          ? 'border-papaya bg-white shadow-soft'
-                          : 'border-espresso/10 bg-white/55 hover:border-espresso/25 hover:bg-white/80'
+                          ? 'border-papaya bg-white shadow-soft ring-2 ring-papaya/15'
+                          : 'border-espresso/12 bg-white/75 hover:border-espresso/30 hover:bg-white'
                       }`}
                     >
                       {pack.badge && (
                         <span
-                          className={`absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm ${
-                            pack.id === 'duo'
+                          className={`absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 sm:px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold uppercase tracking-wider whitespace-nowrap shadow-sm ${
+                            pack.id === 'plan-30'
+                              ? 'bg-espresso text-gold'
+                              : pack.id === 'plan-20'
                               ? 'bg-papaya text-white'
-                              : 'bg-espresso text-gold'
+                              : 'bg-parchment text-espresso'
                           }`}
                         >
-                          {pack.badge}
+                          {pack.id === 'plan-30' ? '7D Guarantee*' : pack.badge}
                         </span>
                       )}
 
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                            isActive
-                              ? 'border-papaya bg-papaya'
-                              : 'border-espresso/25'
-                          }`}
-                        >
-                          {isActive && <Check className="w-3 h-3 text-white stroke-[3]" />}
+                      <div className="pt-1.5 flex flex-col items-center">
+                        <div className="flex items-center gap-1">
+                          <span
+                            className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
+                              isActive
+                                ? 'border-papaya bg-papaya'
+                                : 'border-espresso/30'
+                            }`}
+                          >
+                            {isActive && <Check className="w-2.5 h-2.5 text-white stroke-[3]" />}
+                          </span>
+                          <span className="font-bold text-xs sm:text-sm text-espresso">
+                            {pack.shortLabel}
+                          </span>
                         </div>
-                        <div className="min-w-0">
-                          <div className="font-semibold text-sm sm:text-base text-espresso">
-                            {pack.name}
-                          </div>
-                          <div className="text-xs text-espresso-muted mt-0.5">
-                            {pack.supplyText}
-                          </div>
-                          <div className="text-[11px] text-sage font-medium mt-0.5">
-                            {pack.highlights} • {formatINR(pack.perBoxPrice)}/box
-                          </div>
-                        </div>
+                        <span className="mt-1 px-2 py-0.5 rounded-full bg-papaya-soft text-papaya-dark text-[9px] sm:text-[10px] font-bold">
+                          {sizeLabel}
+                        </span>
                       </div>
 
-                      <div className="text-right shrink-0">
-                        <div className="font-bold text-base sm:text-lg text-espresso">
+                      <div className="mt-1">
+                        <div className="font-bold text-base sm:text-xl text-espresso leading-none">
                           {formatINR(pack.price)}
                         </div>
-                        <div className="text-xs text-espresso-muted line-through">
+                        <div className="text-[10px] text-espresso-muted line-through mt-0.5">
                           {formatINR(pack.mrp)}
                         </div>
                       </div>
@@ -275,6 +280,9 @@ export const HeroProduct: React.FC<HeroProductProps> = ({
                   );
                 })}
               </div>
+              <p className="mt-2 text-[10px] text-espresso-muted">
+                Standard shipping FREE • Speed Post express delivery <strong>+₹99 extra</strong> at checkout.
+              </p>
             </div>
 
             {/* Primary CTA Buttons */}
@@ -329,8 +337,8 @@ export const HeroProduct: React.FC<HeroProductProps> = ({
               {[
                 '100% Herbal & Botanical Coffee Blend',
                 'Only Online Prepaid Billing (UPI / QR)',
-                '10, 20 & 30 Day Plans Available',
-                '1–2 Day Dispatch (24–48 Hr Priority Option)',
+                '30/20/10 Day Plans with Size Guide',
+                'Standard Free • Speed Post (+₹99 Extra)',
               ].map((point) => (
                 <div key={point} className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-sage shrink-0 mt-0.5" />

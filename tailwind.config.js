@@ -4,40 +4,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: '#FAF6F0',
-        linen: '#F3ECE2',
-        parchment: '#E9DFD2',
+        // Genuine Trusted Botanical-Clinical Wellness Palette (Clean White, Emerald Forest & Subtle Gold)
+        ivory: '#F8FAF9',
+        linen: '#F0F4F2',
+        parchment: '#E2EBE6',
         espresso: {
-          DEFAULT: '#231712',
-          deep: '#19100C',
-          soft: '#3E281E',
-          muted: '#6E5549',
+          DEFAULT: '#12241E',
+          deep: '#0B1814',
+          soft: '#1D382F',
+          muted: '#536860',
         },
         papaya: {
-          DEFAULT: '#C95D3A',
-          light: '#DF8A52',
-          dark: '#A54426',
-          soft: '#F5DFD3',
+          DEFAULT: '#0E6B52',
+          light: '#1B8B6C',
+          dark: '#094E3B',
+          soft: '#E3F3EE',
         },
-        blush: '#E9CFC4',
+        blush: '#D6EBE4',
         sage: {
-          DEFAULT: '#4F624D',
-          light: '#E3E9E2',
+          DEFAULT: '#0E6B52',
+          light: '#E4F4EE',
         },
-        gold: '#C89B54',
+        gold: '#C4923A',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 10px 40px -12px rgba(35, 23, 18, 0.08)',
-        card: '0 20px 50px -20px rgba(35, 23, 18, 0.14)',
-        glow: '0 14px 34px -10px rgba(201, 93, 58, 0.42)',
+        soft: '0 10px 40px -12px rgba(18, 36, 30, 0.08)',
+        card: '0 20px 50px -20px rgba(18, 36, 30, 0.14)',
+        glow: '0 14px 34px -10px rgba(14, 107, 82, 0.38)',
       },
       backgroundImage: {
         'radial-warm':
-          'radial-gradient(circle at 20% 20%, rgba(223, 138, 82, 0.16), transparent 45%), radial-gradient(circle at 80% 0%, rgba(233, 207, 196, 0.35), transparent 42%)',
+          'radial-gradient(circle at 18% 18%, rgba(27, 139, 108, 0.10), transparent 45%), radial-gradient(circle at 82% 5%, rgba(214, 235, 228, 0.45), transparent 42%)',
       },
     },
   },

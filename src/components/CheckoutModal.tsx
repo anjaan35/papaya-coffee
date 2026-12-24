@@ -23,6 +23,7 @@ import {
   Clock,
   Upload,
   Lock,
+  Download,
 } from 'lucide-react';
 import { INDIAN_STATES, PACK_OPTIONS, SITE_CONFIG } from '../config/siteConfig';
 import {
@@ -151,7 +152,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       width: 320,
       margin: 2,
       color: {
-        dark: '#231712',
+        dark: '#12241E',
         light: '#FFFFFF',
       },
       errorCorrectionLevel: 'M',
@@ -400,51 +401,48 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <span>{SITE_CONFIG.payment.onlineOnlyNote}</span>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-3 gap-2">
                     {PACK_OPTIONS.map((pack) => {
                       const active = pack.id === selectedPack.id;
+                      const sizeLabel =
+                        pack.id === 'plan-30'
+                          ? '5–6 Inch'
+                          : pack.id === 'plan-20'
+                          ? '3–4 Inch'
+                          : '2–3 Inch';
                       return (
                         <button
                           key={pack.id}
                           type="button"
                           onClick={() => onSelectPack(pack)}
-                          className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 relative ${
+                          className={`text-center p-2.5 sm:p-3 rounded-2xl border-2 transition-all flex flex-col items-center justify-between gap-1 relative ${
                             active
                               ? 'border-papaya bg-white shadow-soft'
                               : 'border-espresso/10 bg-white/60 hover:border-espresso/25'
                           }`}
                         >
                           {pack.badge && (
-                            <span className="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-papaya text-white text-[9px] font-bold uppercase tracking-wider">
-                              {pack.badge}
-                            </span>
-                          )}
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                                active
-                                  ? 'border-papaya bg-papaya'
-                                  : 'border-espresso/25'
+                            <span
+                              className={`absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider whitespace-nowrap ${
+                                pack.id === 'plan-30'
+                                  ? 'bg-espresso text-gold'
+                                  : 'bg-papaya text-white'
                               }`}
                             >
-                              {active && (
-                                <Check className="w-3 h-3 text-white stroke-[3]" />
-                              )}
-                            </div>
-                            <div>
-                              <div className="text-sm font-bold text-espresso">
-                                {pack.name}
-                              </div>
-                              <div className="text-xs text-espresso-muted">
-                                {pack.supplyText}
-                              </div>
-                            </div>
+                              {pack.id === 'plan-30' ? '7D Guar.*' : pack.badge}
+                            </span>
+                          )}
+                          <div className="pt-1 text-xs font-bold text-espresso">
+                            {pack.shortLabel}
                           </div>
-                          <div className="text-right shrink-0">
-                            <div className="text-base font-bold text-espresso">
+                          <span className="px-1.5 py-0.5 rounded-full bg-papaya-soft text-papaya-dark text-[9px] font-bold">
+                            {sizeLabel}
+                          </span>
+                          <div className="mt-1">
+                            <div className="text-sm font-bold text-espresso">
                               {formatINR(pack.price)}
                             </div>
-                            <div className="text-[11px] text-espresso-muted line-through">
+                            <div className="text-[10px] text-espresso-muted line-through">
                               {formatINR(pack.mrp)}
                             </div>
                           </div>
@@ -532,8 +530,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       </div>
                     )}
                     <div className="flex justify-between text-ivory/80">
-                      <span>Discreet Pan-India Shipping</span>
-                      <span className="text-emerald-300 font-semibold">FREE</span>
+                      <span>{shippingMethod.label}</span>
+                      <span
+                        className={
+                          shipping === 0
+                            ? 'text-emerald-300 font-semibold'
+                            : 'text-ivory font-semibold'
+                        }
+                      >
+                        {shipping === 0 ? 'FREE' : `+${formatINR(shipping)}`}
+                      </span>
                     </div>
                     <div className="pt-2.5 border-t border-white/15 flex justify-between text-base font-bold">
                       <span>Total Payable</span>
@@ -776,8 +782,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                                   </div>
                                 </div>
                               </div>
-                              <span className="text-xs font-bold text-sage shrink-0">
-                                FREE
+                              <span
+                                className={`text-xs font-bold shrink-0 ${
+                                  method.price === 0
+                                    ? 'text-sage'
+                                    : 'text-espresso'
+                                }`}
+                              >
+                                {method.price === 0
+                                  ? 'FREE'
+                                  : `+${formatINR(method.price)}`}
                               </span>
                             </button>
                           );
@@ -1004,14 +1018,30 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         </button>
                       </div>
 
-                      {/* Mobile UPI App Deep Link */}
-                      <a
-                        href={upiUri}
-                        className="w-full py-3 rounded-full bg-espresso/5 hover:bg-espresso/10 border border-espresso/15 text-espresso text-xs font-bold flex items-center justify-center gap-2 transition-colors"
-                      >
-                        <Smartphone className="w-4 h-4 text-papaya" />
-                        Open UPI App Directly ({formatINR(total)})
-                      </a>
+                      {/* Mobile UPI App Deep Link + Download QR */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a
+                          href={upiUri}
+                          className="w-full py-3 rounded-full bg-espresso/5 hover:bg-espresso/10 border border-espresso/15 text-espresso text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <Smartphone className="w-4 h-4 text-papaya" />
+                          Open UPI App ({formatINR(total)})
+                        </a>
+                        {(qrDataUrl || (qrMode === 'custom' && customQrExists)) && (
+                          <a
+                            href={
+                              qrMode === 'custom' && customQrExists
+                                ? SITE_CONFIG.payment.customQrImagePath
+                                : qrDataUrl
+                            }
+                            download={`Juzfit-QR-${orderRef}.png`}
+                            className="w-full py-3 rounded-full bg-papaya-soft hover:bg-papaya hover:text-white border border-papaya/25 text-papaya-dark text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                          >
+                            <Download className="w-4 h-4" />
+                            Save QR Code
+                          </a>
+                        )}
+                      </div>
 
                       {/* UTR + Payment Screenshot Upload */}
                       <div className="pt-3 border-t border-espresso/8 text-left space-y-3">
@@ -1218,7 +1248,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       )}
                       <div className="flex justify-between text-espresso-muted">
                         <span>{confirmedOrder.shippingMethod.label}</span>
-                        <span className="text-sage font-semibold">FREE</span>
+                        <span
+                          className={
+                            confirmedOrder.shipping === 0
+                              ? 'text-sage font-semibold'
+                              : 'text-espresso font-semibold'
+                          }
+                        >
+                          {confirmedOrder.shipping === 0
+                            ? 'FREE'
+                            : `+${formatINR(confirmedOrder.shipping)}`}
+                        </span>
                       </div>
                       <div className="flex justify-between text-sm font-bold text-espresso pt-2 border-t border-espresso/10">
                         <span>Total Paid (Online Billing)</span>

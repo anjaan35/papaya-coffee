@@ -17,7 +17,7 @@ import { CheckoutModal } from './components/CheckoutModal';
 import { PolicyKey, PolicyModal } from './components/PolicyModal';
 
 export function App() {
-  const [selectedPack, setSelectedPack] = useState<PackOption>(PACK_OPTIONS[1]); // Default: 2 Boxes (Most Popular)
+  const [selectedPack, setSelectedPack] = useState<PackOption>(PACK_OPTIONS[0]); // Default: 30 Days (7 Days Results Guarantee)
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [activeTrackingId, setActiveTrackingId] = useState('');
@@ -67,13 +67,14 @@ export function App() {
           onTrackClick={() => scrollToTrackSection()}
         />
 
+        {/* Reviews placed directly beneath the product per client request */}
+        <ReviewsSection />
+
         <BenefitsSection />
 
         <IngredientsSection />
 
         <RitualSection onOrderClick={() => setCheckoutOpen(true)} />
-
-        <ReviewsSection />
 
         <TrackOrderSection
           orders={orders}

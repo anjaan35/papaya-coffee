@@ -92,7 +92,7 @@ export function buildWhatsAppOrderUrl(order: OrderRecord): string {
     `Tracking ID: ${order.trackingId}`,
     `Order Ref: ${order.orderRef}`,
     `Pack: ${order.pack.name} x ${order.quantity}`,
-    `Shipping: ${order.shippingMethod?.label ?? 'Standard Discreet Shipping'} (${order.shippingMethod?.eta ?? '3–5 Business Days'})`,
+    `Shipping: ${order.shippingMethod?.label ?? 'Standard Discreet Shipping'} (${order.shipping === 0 ? 'FREE' : `+${formatINR(order.shipping)}`})`,
     `Total Payable: ${formatINR(order.total)}`,
     `Payment: ${order.paymentMethod === 'UPI_QR' ? 'Online Prepaid UPI QR' : 'Cash on Delivery'}${order.utrNumber ? ` (UTR: ${order.utrNumber})` : ''}`,
     order.paymentScreenshotName ? `Payment Proof Attached: ${order.paymentScreenshotName}` : '',

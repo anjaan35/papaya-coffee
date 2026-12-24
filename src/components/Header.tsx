@@ -34,10 +34,10 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   const announcements = [
-    { icon: Truck, text: 'Free Pan-India Shipping on All Packs' },
+    { icon: Sparkles, text: '30 Days Plan • 7 Days Results Guarantee*' },
+    { icon: Truck, text: 'Standard Free Shipping • Speed Post +₹99 Extra' },
     { icon: ShieldCheck, text: '100% Plain & Discreet Outer Packaging' },
-    { icon: Sparkles, text: 'Only Online Prepaid Billing • Use JUZFIT10 for 10% Off' },
-    { icon: PackageSearch, text: 'Instant QR Payment & Live Tracking ID' },
+    { icon: PackageSearch, text: 'Instant UPI QR Payment & Live Tracking ID' },
   ];
 
   return (

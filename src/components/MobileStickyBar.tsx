@@ -29,7 +29,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
       <div className="bg-ivory/95 backdrop-blur-lg border-t border-espresso/12 px-4 py-3 shadow-[0_-10px_30px_-10px_rgba(35,23,18,0.18)] flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-[10px] font-bold uppercase tracking-wider text-papaya truncate">
-            {selectedPack.shortLabel} • Free Shipping
+            {selectedPack.shortLabel} • Speed Post +₹99
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="text-lg font-bold text-espresso leading-tight">

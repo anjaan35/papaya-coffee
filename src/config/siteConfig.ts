@@ -29,32 +29,32 @@ export const SITE_CONFIG = {
     onlineOnlyNote: 'Only Online Prepaid Billing Accepted (UPI / GPay / PhonePe / Paytm)',
   },
 
-  // Contact & Support (Updated with number from uploaded banners + juzfiit.in reference emails)
+  // Contact & Support (Updated to client mobile number 8905204499 + juzfiit.in reference emails)
   contact: {
-    phoneDisplay: '8058168449',
-    whatsappNumber: '918058168449',
+    phoneDisplay: '8905204499',
+    whatsappNumber: '918905204499',
     supportEmail: 'juzfiitindiaa@gmail.com',
     policyEmail: 'contact@juzfiit.in',
     supportHours: 'Mon – Sun, 9:00 AM – 9:00 PM IST',
-    dispatchTime: '1–2 business days (24–48 hr priority available)',
+    dispatchTime: '1–2 business days (Speed Post +₹99 extra)',
     deliveryWindow: '3–5 business days across India',
   },
 
-  // Shipping Methods (Matches juzfiit.in checkout + 24/48 hr delivery option on banner)
+  // Shipping Methods (Standard FREE vs Speed Post +₹99 extra)
   shippingMethods: [
     {
       id: 'standard',
       label: 'Standard Discreet Shipping',
-      eta: '3–5 Business Days',
+      eta: '4–6 Business Days',
       price: 0,
       description: 'Plain unmarked parcel across India',
     },
     {
       id: 'express',
-      label: 'Express Priority Dispatch',
-      eta: '24–48 Hr Dispatch',
-      price: 0,
-      description: 'Priority packing & faster courier routing',
+      label: 'Speed Post Express Delivery',
+      eta: '24–48 Hr Priority Dispatch',
+      price: 99,
+      description: 'Extra fast India Speed Post (+₹99)',
     },
   ] as ShippingMethod[],
 
@@ -74,7 +74,7 @@ export const SITE_CONFIG = {
         label: 'Morning Ritual',
         aspectHint: 'Lifestyle Hero',
         fit: 'cover',
-        bgClass: 'bg-[#F5E7E4]',
+        bgClass: 'bg-[#F0F4F2]',
       },
       {
         src: '/images/product/gallery-1.jpg',
@@ -110,7 +110,7 @@ export const SITE_CONFIG = {
         label: 'Plan Guide',
         aspectHint: 'Pricing Poster',
         fit: 'contain',
-        bgClass: 'bg-[#FCEEF3]',
+        bgClass: 'bg-[#F0F4F2]',
       },
     ] as GalleryImageItem[],
     ingredientsBanner: {
@@ -141,42 +141,43 @@ export const SITE_CONFIG = {
   },
 };
 
-// Matches the 3 exact plans shown on the client's uploaded posters
+// 30 Days highlighted FIRST with 7 Days Results Guarantee badge; size shown on every plan
 export const PACK_OPTIONS: PackOption[] = [
   {
-    id: 'plan-10',
-    name: '10 Days Plan — Trial Pack',
-    shortLabel: '10 Days',
-    boxes: 1,
-    supplyText: '10-Day Routine • Online Prepaid Billing',
-    price: 595,
-    mrp: 999,
-    perBoxPrice: 595,
-    highlights: 'Quick starter plan • Free shipping',
+    id: 'plan-30',
+    name: '30 Days (5–6 Inch)',
+    shortLabel: '30 Days',
+    boxes: 3,
+    supplyText: 'Size: 5–6 Inch • 7 Days Results Guarantee*',
+    price: 855,
+    mrp: 2199,
+    badge: '7 Days Results Guarantee',
+    perBoxPrice: 285,
+    highlights: 'Size: 5–6 Inch • Best Value',
   },
   {
     id: 'plan-20',
-    name: '20 Days Plan — Popular Pack',
+    name: '20 Days (3–4 Inch)',
     shortLabel: '20 Days',
     boxes: 2,
-    supplyText: '20-Day Routine • Priority Discreet Dispatch',
+    supplyText: 'Size: 3–4 Inch • Popular Choice',
     price: 699,
     mrp: 1499,
     badge: 'Most Popular',
     perBoxPrice: 350,
-    highlights: 'Only ₹104 more than 10 Days • Save 53%',
+    highlights: 'Size: 3–4 Inch • Save 53%',
   },
   {
-    id: 'plan-30',
-    name: '30 Days Plan — Complete Pack',
-    shortLabel: '30 Days',
-    boxes: 3,
-    supplyText: '30-Day Full Routine • Express 24–48 Hr Dispatch',
-    price: 855,
-    mrp: 2199,
-    badge: 'Best Value',
-    perBoxPrice: 285,
-    highlights: 'Save ₹1,344 off MRP • Lowest per day',
+    id: 'plan-10',
+    name: '10 Days (2–3 Inch)',
+    shortLabel: '10 Days',
+    boxes: 1,
+    supplyText: 'Size: 2–3 Inch • Starter Pack',
+    price: 595,
+    mrp: 999,
+    badge: 'Starter',
+    perBoxPrice: 595,
+    highlights: 'Size: 2–3 Inch • Trial Pack',
   },
 ];
 
@@ -321,13 +322,13 @@ export const REVIEW_SLOTS: ReviewSlot[] = [
 export const PRODUCT_SPECS = [
   { label: 'Product Name', value: 'Juzfit Papaya Breast Coffee (Papaya Coffee Solid Beverage)' },
   { label: 'Form', value: 'Instant Herbal Coffee Mix (Individual Pink Sachets)' },
-  { label: 'Available Plans', value: '10 Days (₹595) • 20 Days (₹699) • 30 Days (₹855)' },
+  { label: 'Available Plans', value: '30 Days (5–6 Inch, ₹855) • 20 Days (3–4 Inch, ₹699) • 10 Days (2–3 Inch, ₹595)' },
   { label: 'Serving Size', value: '½ to 1 sachet (or 1 tsp) in ~200ml hot water / milk' },
   { label: 'Recommended Timing', value: 'Once daily, preferably before breakfast' },
   { label: 'Payment Mode', value: 'Only Online Prepaid Billing (UPI QR / GPay / PhonePe / Paytm)' },
   { label: 'Packaging', value: '100% Plain & Discreet Outer Parcel (privacy protected)' },
-  { label: 'Dispatch Time', value: '1–2 Business Days (24–48 Hr Priority Available)' },
-  { label: 'Support Phone / WhatsApp', value: '+91 8058168449' },
+  { label: 'Dispatch Time', value: 'Standard Free (4–6 Days) • Speed Post (+₹99 extra)' },
+  { label: 'Support Phone / WhatsApp', value: '+91 8905204499' },
 ];
 
 export const FAQS = [
@@ -337,7 +338,7 @@ export const FAQS = [
   },
   {
     q: 'Which plans are available and how much do they cost?',
-    a: 'Three convenient supply plans are available: 10 Days Plan (₹595), 20 Days Plan (₹699 — Most Popular), and 30 Days Plan (₹855 — Best Value). All plans include free discreet Pan-India shipping and you can apply promo code JUZFIT10 for an extra 10% off.',
+    a: 'Three plans are available: 30 Days Plan — Size 5–6 Inch (₹855, 7 Days Results Guarantee*), 20 Days Plan — Size 3–4 Inch (₹699), and 10 Days Plan — Size 2–3 Inch (₹595). Standard shipping is free, and Speed Post express delivery is +₹99 extra. Use code JUZFIT10 for 10% extra off.',
   },
   {
     q: 'Is Cash on Delivery (COD) available or only online billing?',
@@ -353,7 +354,7 @@ export const FAQS = [
   },
   {
     q: 'How fast is delivery and how can I track my order?',
-    a: 'Orders are processed within 1–2 business days (with 24–48 hr priority dispatch option) and typically arrive in 3–5 business days across India. Use your generated Tracking ID (e.g. JZF-2612-XXXX) in the Track Order section or message us on WhatsApp at 8058168449.',
+    a: 'Standard discreet shipping is FREE (4–6 business days). Speed Post priority delivery is available for +₹99 extra (24–48 hr dispatch). Use your generated Tracking ID (e.g. JZF-2612-XXXX) in the Track Order section or WhatsApp us at 8905204499.',
   },
   {
     q: 'When will I notice results? Are results guaranteed?',
