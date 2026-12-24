@@ -9,8 +9,8 @@
   }
 
   body {
-    background-color: #f8faf9;
-    color: #12241e;
+    background-color: #ffffff;
+    color: #2d1620;
     overflow-x: hidden;
   }
 
@@ -24,7 +24,7 @@
 
 @layer utilities {
   .grain-overlay {
-    background-image: radial-gradient(rgba(18, 36, 30, 0.03) 1px, transparent 0);
+    background-image: radial-gradient(rgba(201, 56, 112, 0.04) 1px, transparent 0);
     background-size: 22px 22px;
   }
 

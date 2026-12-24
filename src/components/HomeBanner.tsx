@@ -28,7 +28,7 @@ export const HomeBanner: React.FC<HomeBannerProps> = ({
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-white via-[#F4F8F6] to-[#E9F2EE] border-b border-espresso/10"
+      className="relative overflow-hidden bg-gradient-to-br from-white via-[#FFF7FA] to-[#FCEAF1] border-b border-espresso/10"
     >
       {/* Subtle Clean Botanical Glows */}
       <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blush/55 blur-3xl pointer-events-none" />
@@ -135,7 +135,7 @@ export const HomeBanner: React.FC<HomeBannerProps> = ({
                   Online UPI QR
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-espresso/90 backdrop-blur-md text-ivory text-[11px] font-semibold shadow-sm">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-pink-300" />
                   Discreet Box
                 </span>
               </div>
@@ -204,7 +204,7 @@ export const HomeBanner: React.FC<HomeBannerProps> = ({
                   <div className="pt-1.5">
                     <div
                       className={`text-[11px] sm:text-sm font-bold leading-tight ${
-                        isTop ? 'text-emerald-300' : 'text-papaya'
+                        isTop ? 'text-pink-300' : 'text-papaya'
                       }`}
                     >
                       {plan.shortLabel}

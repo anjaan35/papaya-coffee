@@ -152,7 +152,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       width: 320,
       margin: 2,
       color: {
-        dark: '#12241E',
+        dark: '#2D1620',
         light: '#FFFFFF',
       },
       errorCorrectionLevel: 'M',

@@ -108,7 +108,7 @@ export const RitualSection: React.FC<RitualSectionProps> = ({ onOrderClick }) =>
             viewport={{ once: true }}
             className="lg:col-span-5"
           >
-            <div className="rounded-[28px] overflow-hidden border border-white/15 shadow-2xl bg-[#F0F4F2]">
+            <div className="rounded-[28px] overflow-hidden border border-white/15 shadow-2xl bg-[#FDF3F6]">
               <div className="aspect-[3/4] w-full">
                 <SmartImage
                   src={SITE_CONFIG.images.ritualBanner.src}

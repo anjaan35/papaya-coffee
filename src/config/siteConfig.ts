@@ -74,7 +74,7 @@ export const SITE_CONFIG = {
         label: 'Morning Ritual',
         aspectHint: 'Lifestyle Hero',
         fit: 'cover',
-        bgClass: 'bg-[#F0F4F2]',
+        bgClass: 'bg-[#FDF3F6]',
       },
       {
         src: '/images/product/gallery-1.jpg',
@@ -110,7 +110,7 @@ export const SITE_CONFIG = {
         label: 'Plan Guide',
         aspectHint: 'Pricing Poster',
         fit: 'contain',
-        bgClass: 'bg-[#F0F4F2]',
+        bgClass: 'bg-[#FDF3F6]',
       },
     ] as GalleryImageItem[],
     ingredientsBanner: {
