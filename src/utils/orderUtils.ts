@@ -83,6 +83,125 @@ export function findOrderByTrackingId(id: string): OrderRecord | undefined {
   );
 }
 
+export function updateOrder(updated: OrderRecord): OrderRecord[] {
+  const existing = loadOrders();
+  const next = existing.map((o) =>
+    o.trackingId === updated.trackingId ? updated : o
+  );
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage quota issues
+  }
+  return next;
+}
+
+export function deleteOrderById(trackingId: string): OrderRecord[] {
+  const next = loadOrders().filter((o) => o.trackingId !== trackingId);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage quota issues
+  }
+  return next;
+}
+
+export function buildCustomerWhatsAppStatusUrl(order: OrderRecord): string {
+  const stageLabel =
+    ORDER_STAGES.find((s) => s.key === order.currentStage)?.title ??
+    order.currentStage;
+  const message = [
+    `Hello ${order.address.fullName}!`,
+    `Update for your ${SITE_CONFIG.brandName} order:`,
+    ``,
+    `Tracking ID: ${order.trackingId}`,
+    `Plan: ${order.pack.name} x ${order.quantity}`,
+    `Shipping: ${order.shippingMethod?.label ?? 'Standard Shipping'} (${order.shipping === 0 ? 'FREE' : `+${formatINR(order.shipping)}`})`,
+    `Total: ${formatINR(order.total)}`,
+    `Current Status: ${stageLabel}`,
+    `Est. Delivery: ${order.estimatedDelivery}`,
+    ``,
+    `Thank you for ordering with us!`,
+  ].join('\n');
+  const digits = order.address.phone.replace(/\D/g, '');
+  const phone = digits.length === 10 ? `91${digits}` : digits;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+export function exportOrdersToCsv(orders: OrderRecord[]): void {
+  const headers = [
+    'Tracking ID',
+    'Order Ref',
+    'Date',
+    'Customer Name',
+    'Phone',
+    'Email',
+    'Address',
+    'Landmark',
+    'City',
+    'State',
+    'PIN Code',
+    'Address Type',
+    'Plan (Size)',
+    'Qty',
+    'Shipping Method',
+    'Shipping Fee (INR)',
+    'Promo Code',
+    'Discount (INR)',
+    'Total (INR)',
+    'Payment Mode',
+    'UTR Number',
+    'Payment Proof',
+    'Payment Status',
+    'Order Stage',
+    'Notes',
+  ];
+
+  const escape = (val: string | number | undefined | null) =>
+    `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+  const rows = orders.map((o) =>
+    [
+      o.trackingId,
+      o.orderRef,
+      o.createdAt,
+      o.address.fullName,
+      o.address.phone,
+      o.address.email,
+      o.address.addressLine1,
+      o.address.landmark,
+      o.address.city,
+      o.address.state,
+      o.address.pincode,
+      o.address.addressType,
+      o.pack.name,
+      o.quantity,
+      o.shippingMethod?.label ?? 'Standard',
+      o.shipping,
+      o.promoCode ?? '',
+      o.discount,
+      o.total,
+      o.paymentMethod,
+      o.utrNumber,
+      o.paymentScreenshotName ?? '',
+      o.paymentStatus,
+      o.currentStage,
+      o.address.notes,
+    ]
+      .map(escape)
+      .join(',')
+  );
+
+  const csv = [headers.map(escape).join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `juzfit-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 export function buildWhatsAppOrderUrl(order: OrderRecord): string {
   const addr = order.address;
   const message = [

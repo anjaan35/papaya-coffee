@@ -7,12 +7,14 @@ interface FooterProps {
   onOrderClick: () => void;
   onTrackClick: () => void;
   onOpenPolicy: (policy: Exclude<PolicyKey, null>) => void;
+  onOpenAdmin: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOrderClick,
   onTrackClick,
   onOpenPolicy,
+  onOpenAdmin,
 }) => {
   return (
     <footer className="bg-espresso-deep text-ivory pt-16 pb-28 sm:pb-12 border-t border-white/10">
@@ -179,9 +181,18 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
-          </p>
+          <div className="flex items-center gap-3">
+            <p>
+              © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
+            </p>
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="text-ivory/35 hover:text-papaya-light transition-colors underline underline-offset-2"
+            >
+              Admin
+            </button>
+          </div>
           <p className="text-center sm:text-right max-w-md leading-relaxed">
             Herbal wellness beverage. Not intended to diagnose, treat, cure, or prevent any disease.
           </p>

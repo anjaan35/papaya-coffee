@@ -133,6 +133,11 @@ export const SITE_CONFIG = {
     },
   },
 
+  // Admin Dashboard Access PIN (change before sharing live — note: client-side UI lock only)
+  admin: {
+    pin: '2026',
+  },
+
   // Customer Rating Snapshot
   ratingSummary: {
     score: '4.8',
