@@ -133,9 +133,12 @@ export const SITE_CONFIG = {
     },
   },
 
-  // Admin Dashboard Access PIN (change before sharing live — note: client-side UI lock only)
+  // Admin Dashboard Access — stores SHA-256 hash only (never plaintext).
+  // Optionally override via Vercel env var VITE_ADMIN_PASS_HASH.
   admin: {
-    pin: '2026',
+    passwordHash:
+      (import.meta.env.VITE_ADMIN_PASS_HASH as string | undefined) ||
+      'f4ff93e2764ddf5eb29c56a85bfd9b2d9074545ea8c37ff7706a80f1c71f0736',
   },
 
   // Customer Rating Snapshot

@@ -47,6 +47,14 @@ type FilterTab = 'ALL' | 'SPEED_POST' | OrderStage;
 
 const SESSION_KEY = 'juzfit_admin_unlocked_v1';
 
+async function sha256Hex(value: string): Promise<string> {
+  const data = new TextEncoder().encode(value);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 export const AdminPage: React.FC<AdminPageProps> = ({
   orders,
   onBackToStore,
@@ -61,8 +69,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       return false;
     }
   });
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [checkingAuth, setCheckingAuth] = useState(false);
 
   const [search, setSearch] = useState('');
   const [filterTab, setFilterTab] = useState<FilterTab>('ALL');
@@ -85,24 +94,38 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [mUtr, setMUtr] = useState('');
   const [mError, setMError] = useState('');
 
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput.trim() === SITE_CONFIG.admin.pin) {
-      setUnlocked(true);
-      setPinError('');
-      try {
-        sessionStorage.setItem(SESSION_KEY, '1');
-      } catch {
-        // ignore
+    const entered = passwordInput.trim();
+    if (!entered) {
+      setAuthError('Please enter your admin password.');
+      return;
+    }
+    setCheckingAuth(true);
+    setAuthError('');
+    try {
+      const digest = await sha256Hex(entered);
+      if (digest === SITE_CONFIG.admin.passwordHash) {
+        setUnlocked(true);
+        setPasswordInput('');
+        try {
+          sessionStorage.setItem(SESSION_KEY, '1');
+        } catch {
+          // ignore
+        }
+      } else {
+        setAuthError('Invalid password. Please try again.');
       }
-    } else {
-      setPinError('Incorrect PIN. Please check SITE_CONFIG.admin.pin.');
+    } catch {
+      setAuthError('Unable to verify password in this browser.');
+    } finally {
+      setCheckingAuth(false);
     }
   };
 
   const handleLogout = () => {
     setUnlocked(false);
-    setPinInput('');
+    setPasswordInput('');
     try {
       sessionStorage.removeItem(SESSION_KEY);
     } catch {
@@ -300,37 +323,33 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           <form onSubmit={handleUnlock} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-espresso mb-1.5">
-                Enter Admin PIN
+                Admin Password
               </label>
               <input
                 type="password"
-                value={pinInput}
-                onChange={(e) => setPinInput(e.target.value)}
-                placeholder="Enter PIN (default: 2026)"
+                autoComplete="current-password"
+                value={passwordInput}
+                onChange={(e) => {
+                  setPasswordInput(e.target.value);
+                  setAuthError('');
+                }}
+                placeholder="••••••••••••"
                 autoFocus
-                className="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/20 text-base tracking-[0.25em] font-mono focus:outline-none focus:border-papaya"
+                className="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/20 text-base focus:outline-none focus:border-papaya"
               />
-              {pinError && (
-                <p className="text-xs text-red-600 mt-1.5">{pinError}</p>
+              {authError && (
+                <p className="text-xs text-red-600 mt-1.5">{authError}</p>
               )}
             </div>
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-papaya hover:bg-papaya-dark text-white text-sm font-bold shadow-glow transition-all"
+              disabled={checkingAuth}
+              className="w-full py-3.5 rounded-full bg-papaya hover:bg-papaya-dark disabled:opacity-60 text-white text-sm font-bold shadow-glow transition-all"
             >
-              Open Orders Dashboard
+              {checkingAuth ? 'Verifying…' : 'Open Orders Dashboard'}
             </button>
           </form>
-
-          <p className="mt-5 text-[11px] text-espresso-muted leading-relaxed bg-linen p-3 rounded-xl border border-espresso/8">
-            <strong className="text-espresso">Note:</strong> Default PIN is{' '}
-            <code className="font-mono font-bold text-espresso">
-              {SITE_CONFIG.admin.pin}
-            </code>{' '}
-            (editable in <code className="font-mono">src/config/siteConfig.ts</code>).
-            This is a client-side lock for orders stored in this browser.
-          </p>
         </div>
       </div>
     );
