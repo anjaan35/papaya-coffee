@@ -1,0 +1,8 @@
+Drop your product images here with these exact filenames:
+- hero.jpg (Main hero product photo - 4:5 portrait recommended)
+- gallery-1.jpg (Inside box / sachets)
+- gallery-2.jpg (Brewed coffee cup)
+- gallery-3.jpg (Ingredients / label shot)
+- gallery-4.jpg (Discreet shipping box)
+- ingredients.jpg (Ingredients section visual)
+- ritual.jpg (Morning preparation ritual section visual)

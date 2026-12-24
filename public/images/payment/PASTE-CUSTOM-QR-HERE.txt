@@ -1,0 +1,4 @@
+Optional: Drop your own PhonePe / GPay / Paytm QR image here named:
+- qr-code.png
+
+Note: Even without this file, the website automatically generates a live scannable UPI QR code with the exact order amount using SITE_CONFIG.payment.upiId inside src/config/siteConfig.ts.
