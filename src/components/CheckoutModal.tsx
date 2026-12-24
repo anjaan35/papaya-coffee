@@ -96,8 +96,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const [orderRef, setOrderRef] = useState(() => generateOrderRef());
   const [paymentMethod, setPaymentMethod] = useState<'UPI_QR' | 'COD'>('UPI_QR');
-  const [qrMode, setQrMode] = useState<'auto' | 'custom'>('auto');
-  const [customQrExists, setCustomQrExists] = useState(false);
+  const [qrMode, setQrMode] = useState<'auto' | 'custom'>('custom');
+  const [customQrExists, setCustomQrExists] = useState(true);
+  const hasRealUpiId =
+    Boolean(SITE_CONFIG.payment.upiId) &&
+    SITE_CONFIG.payment.upiId !== 'juzfit@upi';
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [utrNumber, setUtrNumber] = useState('');
   const [utrError, setUtrError] = useState('');
@@ -928,20 +931,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         ))}
                       </div>
 
-                      {/* Optional Toggle if merchant dropped their own qr-code.png */}
-                      {customQrExists && (
+                      {/* Only show Auto/Merchant toggle if a real merchant UPI ID is also configured */}
+                      {customQrExists && hasRealUpiId && (
                         <div className="inline-flex p-1 rounded-full bg-linen text-xs font-semibold">
-                          <button
-                            type="button"
-                            onClick={() => setQrMode('auto')}
-                            className={`px-3 py-1 rounded-full transition-colors ${
-                              qrMode === 'auto'
-                                ? 'bg-espresso text-ivory'
-                                : 'text-espresso-muted'
-                            }`}
-                          >
-                            Auto Amount QR
-                          </button>
                           <button
                             type="button"
                             onClick={() => setQrMode('custom')}
@@ -952,6 +944,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                             }`}
                           >
                             Merchant QR
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setQrMode('auto')}
+                            className={`px-3 py-1 rounded-full transition-colors ${
+                              qrMode === 'auto'
+                                ? 'bg-espresso text-ivory'
+                                : 'text-espresso-muted'
+                            }`}
+                          >
+                            Auto Amount QR
                           </button>
                         </div>
                       )}
@@ -985,48 +988,56 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           </span>
                         </p>
                         <p className="text-[11px] text-espresso-muted">
-                          Pre-filled UPI QR • Works with all Indian UPI apps
+                          Works with GPay, PhonePe, Paytm, BHIM &amp; all UPI apps
                         </p>
                       </div>
 
-                      {/* UPI ID Copy Pill */}
-                      <div className="flex items-center justify-between gap-2 p-2.5 pl-4 rounded-full bg-linen border border-espresso/10">
-                        <div className="text-left truncate">
-                          <div className="text-[9px] uppercase tracking-wider text-espresso-muted font-bold">
-                            Merchant UPI ID
+                      {/* UPI ID Copy Pill (only shown once real merchant UPI ID is set) */}
+                      {hasRealUpiId && (
+                        <div className="flex items-center justify-between gap-2 p-2.5 pl-4 rounded-full bg-linen border border-espresso/10">
+                          <div className="text-left truncate">
+                            <div className="text-[9px] uppercase tracking-wider text-espresso-muted font-bold">
+                              Merchant UPI ID
+                            </div>
+                            <div className="text-xs font-mono font-semibold text-espresso truncate">
+                              {SITE_CONFIG.payment.upiId}
+                            </div>
                           </div>
-                          <div className="text-xs font-mono font-semibold text-espresso truncate">
-                            {SITE_CONFIG.payment.upiId}
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCopy(SITE_CONFIG.payment.upiId, 'upi')
+                            }
+                            className="px-3 py-1.5 rounded-full bg-white text-espresso text-[11px] font-bold border border-espresso/10 hover:bg-papaya hover:text-white transition-colors inline-flex items-center gap-1 shrink-0"
+                          >
+                            {copiedKey === 'upi' ? (
+                              <>
+                                <Check className="w-3 h-3" /> Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" /> Copy
+                              </>
+                            )}
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleCopy(SITE_CONFIG.payment.upiId, 'upi')
-                          }
-                          className="px-3 py-1.5 rounded-full bg-white text-espresso text-[11px] font-bold border border-espresso/10 hover:bg-papaya hover:text-white transition-colors inline-flex items-center gap-1 shrink-0"
-                        >
-                          {copiedKey === 'upi' ? (
-                            <>
-                              <Check className="w-3 h-3" /> Copied
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3 h-3" /> Copy
-                            </>
-                          )}
-                        </button>
-                      </div>
+                      )}
 
-                      {/* Mobile UPI App Deep Link + Download QR */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <a
-                          href={upiUri}
-                          className="w-full py-3 rounded-full bg-espresso/5 hover:bg-espresso/10 border border-espresso/15 text-espresso text-xs font-bold flex items-center justify-center gap-2 transition-colors"
-                        >
-                          <Smartphone className="w-4 h-4 text-papaya" />
-                          Open UPI App ({formatINR(total)})
-                        </a>
+                      {/* Mobile UPI App Deep Link (when real UPI ID set) + Save QR */}
+                      <div
+                        className={`grid grid-cols-1 ${
+                          hasRealUpiId ? 'sm:grid-cols-2' : ''
+                        } gap-2`}
+                      >
+                        {hasRealUpiId && (
+                          <a
+                            href={upiUri}
+                            className="w-full py-3 rounded-full bg-espresso/5 hover:bg-espresso/10 border border-espresso/15 text-espresso text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                          >
+                            <Smartphone className="w-4 h-4 text-papaya" />
+                            Open UPI App ({formatINR(total)})
+                          </a>
+                        )}
                         {(qrDataUrl || (qrMode === 'custom' && customQrExists)) && (
                           <a
                             href={
@@ -1034,11 +1045,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                                 ? SITE_CONFIG.payment.customQrImagePath
                                 : qrDataUrl
                             }
-                            download={`Juzfit-QR-${orderRef}.png`}
+                            download={`Juzfit-Payment-QR-${orderRef}.jpg`}
                             className="w-full py-3 rounded-full bg-papaya-soft hover:bg-papaya hover:text-white border border-papaya/25 text-papaya-dark text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                           >
                             <Download className="w-4 h-4" />
-                            Save QR Code
+                            Save Payment QR Image
                           </a>
                         )}
                       </div>
