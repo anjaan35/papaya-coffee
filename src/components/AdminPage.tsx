@@ -374,7 +374,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 {SITE_CONFIG.brandShort} Orders Admin
               </div>
               <div className="text-[10px] text-ivory/65 hidden sm:block">
-                Manage Tracking IDs, UPI QR Verification, Speed Post (+₹99) &amp; Shipping Labels
+                Tap buttons to mark Payment, Packed, Shipped &amp; Delivered • Tracking ID Only (No Tracking QR)
               </div>
             </div>
           </div>
@@ -716,28 +716,109 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       )}
                     </div>
 
-                    {/* Status Control & Quick Actions */}
+                    {/* One-Click Tracking Steps (No Dropdown Confusion!) */}
                     <div className="lg:col-span-3 space-y-2.5">
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-espresso-muted mb-1">
-                          Order Tracking Stage
-                        </label>
-                        <select
-                          value={order.currentStage}
-                          onChange={(e) =>
-                            onUpdateOrder({
-                              ...order,
-                              currentStage: e.target.value as OrderStage,
-                            })
-                          }
-                          className="w-full px-3 py-2.5 rounded-xl bg-ivory border border-espresso/20 text-xs font-semibold text-espresso focus:outline-none focus:border-papaya"
-                        >
-                          {ORDER_STAGES.map((st) => (
-                            <option key={st.key} value={st.key}>
-                              {st.title}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-espresso-muted mb-1.5">
+                          Tap Step to Mark Complete
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          {(
+                            [
+                              { key: 'PLACED', short: 'Order Placed' },
+                              { key: 'PAYMENT_VERIFY', short: 'Payment Received' },
+                              { key: 'PACKED', short: 'Packed' },
+                              { key: 'IN_TRANSIT', short: 'Shipped / On Way' },
+                              { key: 'DELIVERED', short: 'Delivered' },
+                            ] as { key: OrderStage; short: string }[]
+                          ).map((st, idx, arr) => {
+                            const currentIdx = arr.findIndex(
+                              (x) => x.key === order.currentStage
+                            );
+                            const isDone = idx <= currentIdx;
+                            const isCurrent = idx === currentIdx;
+                            return (
+                              <button
+                                key={st.key}
+                                type="button"
+                                onClick={() =>
+                                  onUpdateOrder({
+                                    ...order,
+                                    currentStage: st.key,
+                                    paymentStatus:
+                                      idx >= 1
+                                        ? 'CONFIRMED'
+                                        : 'VERIFICATION_PENDING',
+                                  })
+                                }
+                                className={`w-full px-3 py-2 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition-all ${
+                                  isCurrent
+                                    ? 'bg-papaya text-white border-papaya shadow-sm'
+                                    : isDone
+                                    ? 'bg-sage-light text-sage border-sage/30'
+                                    : 'bg-white text-espresso-muted border-espresso/15 hover:border-papaya hover:text-espresso'
+                                }`}
+                              >
+                                <span className="flex items-center gap-2">
+                                  <span
+                                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${
+                                      isCurrent
+                                        ? 'bg-white text-papaya'
+                                        : isDone
+                                        ? 'bg-sage text-white'
+                                        : 'border border-espresso/30'
+                                    }`}
+                                  >
+                                    {isDone ? <Check className="w-2.5 h-2.5 stroke-[3]" /> : ''}
+                                  </span>
+                                  {st.short}
+                                </span>
+                                {isCurrent && (
+                                  <span className="text-[9px] uppercase tracking-wider opacity-90">
+                                    Active
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* Big Single Next-Step Button */}
+                        {order.currentStage !== 'DELIVERED' ? (
+                          (() => {
+                            const orderSeq: { key: OrderStage; label: string }[] = [
+                              { key: 'PLACED', label: 'Order Placed' },
+                              { key: 'PAYMENT_VERIFY', label: 'Payment Received' },
+                              { key: 'PACKED', label: 'Packed' },
+                              { key: 'IN_TRANSIT', label: 'Shipped' },
+                              { key: 'DELIVERED', label: 'Delivered' },
+                            ];
+                            const curIdx = orderSeq.findIndex(
+                              (x) => x.key === order.currentStage
+                            );
+                            const next = orderSeq[Math.min(curIdx + 1, orderSeq.length - 1)];
+                            return (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onUpdateOrder({
+                                    ...order,
+                                    currentStage: next.key,
+                                    paymentStatus: 'CONFIRMED',
+                                  })
+                                }
+                                className="mt-2 w-full py-2.5 rounded-xl bg-sage hover:brightness-95 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                              >
+                                <CheckCircle2 className="w-4 h-4" />
+                                Mark “{next.label}” Done
+                              </button>
+                            );
+                          })()
+                        ) : (
+                          <div className="mt-2 w-full py-2 rounded-xl bg-sage-light text-sage text-xs font-bold text-center">
+                            Order Completed
+                          </div>
+                        )}
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">

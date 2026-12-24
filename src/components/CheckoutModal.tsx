@@ -1119,7 +1119,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </div>
                   ) : null}
 
-                  {/* Address Compact Summary */}
+                  <div className="p-3 rounded-2xl bg-linen/80 border border-espresso/10 text-[11px] text-espresso-muted text-center">
+                    <strong className="text-espresso">Note:</strong> QR is only for{' '}
+                    <strong>UPI Payment</strong>. Order tracking works simply with your{' '}
+                    <strong>Tracking ID</strong> (no QR needed to track).
+                  </div>
                   <div className="p-4 rounded-2xl bg-linen/80 border border-espresso/8 text-xs text-espresso-muted flex items-start justify-between gap-3">
                     <div>
                       <div className="font-bold text-espresso mb-0.5">
