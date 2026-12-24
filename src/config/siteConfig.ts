@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
 
   // Payment Settings (Matches "Only Online Billing Accepting" prepaid UPI flow)
   payment: {
-    upiId: 'juzfit@upi', // Placeholder — hidden when customQrImagePath is used unless replaced with real UPI ID
+    upiId: 'px3636@nsdl',
     merchantName: 'Juzfit Papaya Breast Coffee',
     customQrImagePath: '/images/payment/qr-code.jpg', // Real merchant payment QR image
     enableCod: false, // False matches "Only Online Billing Accepting" on product banners (set true to enable COD)
