@@ -133,6 +133,13 @@ export const SITE_CONFIG = {
     },
   },
 
+  // Seasonal Festive Badge (set enabled: false after New Year to remove instantly)
+  festive: {
+    enabled: true,
+    label: 'Christmas & New Year Special',
+    shortTag: 'Holiday Edit',
+  },
+
   // Admin Dashboard Access — stores SHA-256 hash only (never plaintext).
   // Optionally override via Vercel env var VITE_ADMIN_PASS_HASH.
   admin: {

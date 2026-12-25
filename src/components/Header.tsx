@@ -34,6 +34,9 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   const announcements = [
+    ...(SITE_CONFIG.festive.enabled
+      ? [{ icon: Sparkles, text: 'Merry Christmas & Happy New Year • Special Offer Live!' }]
+      : []),
     { icon: Sparkles, text: '30 Days Plan • 7 Days Results Guarantee*' },
     { icon: Truck, text: 'Standard Free Shipping • Speed Post +₹99 Extra' },
     { icon: ShieldCheck, text: '100% Plain & Discreet Outer Packaging' },
@@ -66,14 +69,37 @@ export const Header: React.FC<HeaderProps> = ({
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+          {/* Brand Wordmark (with temporary Christmas & New Year festive cap) */}
           <a href="#home" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-9 h-9 rounded-full bg-espresso text-ivory flex items-center justify-center font-serif text-lg font-bold tracking-tight group-hover:bg-papaya transition-colors">
-              J
+            <div className="relative">
+              {SITE_CONFIG.festive.enabled && (
+                <svg
+                  viewBox="0 0 32 22"
+                  aria-hidden="true"
+                  className="w-7 h-5 absolute -top-3 -left-2 -rotate-12 pointer-events-none drop-shadow-sm z-10"
+                >
+                  <path
+                    d="M4 17 C6 6, 18 2, 26 10 L28 17 Z"
+                    fill="#D12B4A"
+                  />
+                  <rect x="2" y="15" width="24" height="5" rx="2.5" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="0.6" />
+                  <circle cx="28" cy="11" r="3" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="0.6" />
+                </svg>
+              )}
+              <div className="w-9 h-9 rounded-full bg-espresso text-ivory flex items-center justify-center font-serif text-lg font-bold tracking-tight group-hover:bg-papaya transition-colors">
+                J
+              </div>
             </div>
             <div className="leading-none">
-              <div className="font-serif text-xl sm:text-2xl font-bold tracking-[0.12em] text-espresso">
-                {SITE_CONFIG.brandShort}
+              <div className="flex items-center gap-1.5">
+                <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.12em] text-espresso">
+                  {SITE_CONFIG.brandShort}
+                </span>
+                {SITE_CONFIG.festive.enabled && (
+                  <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#C82342] to-papaya text-white text-[8px] font-bold uppercase tracking-wider">
+                    Xmas • NY
+                  </span>
+                )}
               </div>
               <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-espresso-muted font-medium mt-0.5">
                 Papaya Breast Coffee

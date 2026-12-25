@@ -40,7 +40,11 @@ export function addBusinessDays(start: Date, days: number): string {
   });
 }
 
-export function buildUpiUri(amount: number, orderRef: string): string {
+export function buildUpiUri(
+  amount: number,
+  orderRef: string,
+  scheme: 'upi' | 'phonepe' | 'gpay' | 'paytm' = 'upi'
+): string {
   const params = new URLSearchParams({
     pa: SITE_CONFIG.payment.upiId,
     pn: SITE_CONFIG.payment.merchantName,
@@ -48,7 +52,17 @@ export function buildUpiUri(amount: number, orderRef: string): string {
     cu: 'INR',
     tn: `Juzfit Coffee ${orderRef}`,
   });
-  return `upi://pay?${params.toString()}`;
+  const query = params.toString();
+  switch (scheme) {
+    case 'phonepe':
+      return `phonepe://pay?${query}`;
+    case 'gpay':
+      return `tez://upi/pay?${query}`;
+    case 'paytm':
+      return `paytmmp://pay?${query}`;
+    default:
+      return `upi://pay?${query}`;
+  }
 }
 
 export function loadOrders(): OrderRecord[] {

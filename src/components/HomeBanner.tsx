@@ -44,6 +44,21 @@ export const HomeBanner: React.FC<HomeBannerProps> = ({
             transition={{ duration: 0.6 }}
             className="lg:col-span-6 text-center lg:text-left"
           >
+            {/* Seasonal Christmas & New Year Festive Badge */}
+            {SITE_CONFIG.festive.enabled && (
+              <div className="mb-3 flex justify-center lg:justify-start">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#EBC0CE] shadow-sm text-[11px] font-bold text-[#B31D3D]">
+                  <svg viewBox="0 0 20 20" className="w-4 h-4 shrink-0" aria-hidden="true">
+                    <path d="M10 2 L4 11 H7 L3 16 H17 L13 11 H16 Z" fill="#187854" />
+                    <rect x="9" y="16" width="2" height="3" fill="#6E4C3C" />
+                    <circle cx="10" cy="2.2" r="1.6" fill="#D59C64" />
+                  </svg>
+                  <span>Merry Christmas &amp; Happy New Year</span>
+                  <Sparkles className="w-3.5 h-3.5 text-gold shrink-0" />
+                </div>
+              </div>
+            )}
+
             {/* Prominent Top 30 Days Guarantee Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-espresso text-ivory text-[11px] font-bold tracking-wide shadow-sm">
               <Award className="w-3.5 h-3.5 text-gold shrink-0" />

@@ -66,10 +66,42 @@ const EMPTY_ADDRESS: AddressInfo = {
 };
 
 const UPI_APPS = [
-  { name: 'GPay', color: 'text-blue-700 bg-blue-50 border-blue-200' },
-  { name: 'PhonePe', color: 'text-purple-700 bg-purple-50 border-purple-200' },
-  { name: 'Paytm', color: 'text-sky-700 bg-sky-50 border-sky-200' },
-  { name: 'BHIM', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+  {
+    name: 'PhonePe',
+    scheme: 'phonepe' as const,
+    sub: 'Instant Pay',
+    className:
+      'bg-[#5F259F] hover:bg-[#4c1d80] text-white border-[#5F259F]',
+    badge: 'PP',
+    badgeClass: 'bg-white text-[#5F259F]',
+  },
+  {
+    name: 'Google Pay',
+    scheme: 'gpay' as const,
+    sub: 'GPay UPI',
+    className:
+      'bg-white hover:bg-blue-50 text-espresso border-blue-200 hover:border-blue-400',
+    badge: 'G',
+    badgeClass: 'bg-blue-600 text-white',
+  },
+  {
+    name: 'Paytm',
+    scheme: 'paytm' as const,
+    sub: 'UPI / Wallet',
+    className:
+      'bg-[#00BAF2] hover:bg-[#009fd0] text-white border-[#00BAF2]',
+    badge: 'Pt',
+    badgeClass: 'bg-white text-[#002970]',
+  },
+  {
+    name: 'BHIM / Any UPI',
+    scheme: 'upi' as const,
+    sub: 'Other Apps',
+    className:
+      'bg-espresso hover:bg-papaya text-white border-espresso hover:border-papaya',
+    badge: 'UPI',
+    badgeClass: 'bg-white text-espresso',
+  },
 ];
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -929,19 +961,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         </span>
                       </div>
 
-                      {/* Supported UPI Apps Badges */}
-                      <div className="flex flex-wrap items-center justify-center gap-1.5">
-                        {UPI_APPS.map((app) => (
-                          <span
-                            key={app.name}
-                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${app.color}`}
-                          >
-                            {app.name}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Only show Auto/Merchant toggle if a real merchant UPI ID is also configured */}
+                      {/* Optional Toggle if a real merchant UPI ID is configured */}
                       {customQrExists && hasRealUpiId && (
                         <div className="inline-flex p-1 rounded-full bg-linen text-xs font-semibold">
                           <button
@@ -998,9 +1018,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           </span>
                         </p>
                         <p className="text-[11px] text-espresso-muted">
-                          Works with GPay, PhonePe, Paytm, BHIM &amp; all UPI apps
+                          Or tap any app directly below to open &amp; pay instantly
                         </p>
                       </div>
+
+                      {/* Direct Clickable UPI App Buttons right below QR */}
+                      {hasRealUpiId && (
+                        <div className="space-y-2 text-left">
+                          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-espresso-muted text-center">
+                            Tap to Pay Directly with App
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            {UPI_APPS.map((app) => (
+                              <a
+                                key={app.name}
+                                href={buildUpiUri(total, orderRef, app.scheme)}
+                                className={`px-3 py-2.5 rounded-2xl border shadow-sm transition-all active:scale-[0.98] flex items-center gap-2.5 ${app.className}`}
+                              >
+                                <span
+                                  className={`w-7 h-7 rounded-xl text-[10px] font-extrabold flex items-center justify-center shrink-0 ${app.badgeClass}`}
+                                >
+                                  {app.badge}
+                                </span>
+                                <span className="leading-tight min-w-0">
+                                  <span className="block text-xs font-bold truncate">
+                                    {app.name}
+                                  </span>
+                                  <span className="block text-[9px] opacity-80 truncate">
+                                    Pay {formatINR(total)}
+                                  </span>
+                                </span>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       {/* UPI ID Copy Pill (only shown once real merchant UPI ID is set) */}
                       {hasRealUpiId && (
